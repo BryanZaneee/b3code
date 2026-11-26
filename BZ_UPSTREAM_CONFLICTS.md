@@ -1,12 +1,13 @@
 Upstream sync needs manual conflict resolution.
 
-Upstream commit: fc2b5de20cb572d2333e03284466e3c804d25c84
+Upstream commit: 2e830d77334715a72602d907ed7d78d8cfc430d1
 
 Conflicting files:
 .github/workflows/ci.yml
 .github/workflows/deploy-relay.yml
 .github/workflows/desktop-macos-preview-publish.yml
 .github/workflows/desktop-macos-preview.yml
+.github/workflows/issue-labels.yml
 .github/workflows/mobile-eas-preview.yml
 .github/workflows/mobile-eas-production.yml
 .github/workflows/mobile-fingerprint-check.yml
@@ -16,11 +17,15 @@ Conflicting files:
 .github/workflows/publish-aur.yml
 .github/workflows/release-desktop.yml
 .github/workflows/release.yml
+.github/workflows/thread-transfer-report.yml
 .github/workflows/web-preview.yml
+.github/workflows/windows-tests.yml
+.gitignore
 README.md
 apps/desktop/package.json
 apps/desktop/scripts/electron-launcher.mjs
 apps/desktop/scripts/electron-launcher.test.mjs
+apps/desktop/src/app/DesktopApp.ts
 apps/desktop/src/app/DesktopAppIdentity.test.ts
 apps/desktop/src/app/DesktopAssets.test.ts
 apps/desktop/src/app/DesktopClerk.test.ts
@@ -36,11 +41,13 @@ apps/desktop/src/app/DesktopPreReadyPlatform.test.ts
 apps/desktop/src/app/DesktopUserData.test.ts
 apps/desktop/src/app/DesktopWebLinks.ts
 apps/desktop/src/backend/DesktopBackendPool.ts
+apps/desktop/src/backend/DesktopLocalEnvironmentAuth.ts
 apps/desktop/src/electron/ElectronApp.test.ts
 apps/desktop/src/electron/ElectronProtocol.test.ts
 apps/desktop/src/electron/ElectronWindow.test.ts
 apps/desktop/src/ipc/methods/snapShot.test.ts
 apps/desktop/src/permissions/MacPermissionHelper.test.ts
+apps/desktop/src/permissions/MacPermissionHelper.ts
 apps/desktop/src/preview/AnnotationStyles.generated.ts
 apps/desktop/src/preview/BrowserImport/BrowserImport.ts
 apps/desktop/src/preview/Passkeys.ts
@@ -53,6 +60,7 @@ apps/desktop/src/snapShot/PortalCaptureShortcut.test.ts
 apps/desktop/src/snapShot/snapShot.ts
 apps/desktop/src/ssh/DesktopSshEnvironment.test.ts
 apps/desktop/src/window/DesktopApplicationMenu.test.ts
+apps/desktop/src/window/DesktopApplicationMenu.ts
 apps/desktop/src/window/DesktopWindow.test.ts
 apps/desktop/src/wsl/DesktopWslEnvironment.test.ts
 apps/server/src/auth/EnvironmentAuth.test.ts
@@ -72,6 +80,8 @@ apps/server/src/cli/pair.ts
 apps/server/src/cli/server.ts
 apps/server/src/cli/service.test.ts
 apps/server/src/cli/service.ts
+apps/server/src/cli/triage.ts
+apps/server/src/cli/triagePrompt.ts
 apps/server/src/cli/uninstall.ts
 apps/server/src/cli/update.ts
 apps/server/src/cli/updateProgress.test.ts
@@ -83,6 +93,7 @@ apps/server/src/cloud/bootService.ts
 apps/server/src/cloud/config.ts
 apps/server/src/cloud/linkChecks.ts
 apps/server/src/cloud/pinnedRuntime.ts
+apps/server/src/cloud/relayResponse.ts
 apps/server/src/cloud/servicePreflight.test.ts
 apps/server/src/cloud/servicePreflight.ts
 apps/server/src/cloud/traceRelayRequest.ts
@@ -98,6 +109,7 @@ apps/server/src/htmlRender/HtmlRender.test.ts
 apps/server/src/htmlRender/headlessChrome.ts
 apps/server/src/http.ts
 apps/server/src/mcp/AcpMcpStdioBridge.ts
+apps/server/src/mcp/McpHttpServer.test.ts
 apps/server/src/mcp/McpHttpServer.ts
 apps/server/src/mcp/McpInvocationContext.ts
 apps/server/src/mcp/McpToolAccess.ts
@@ -195,9 +207,12 @@ apps/server/src/scheduledTasks/webhookRoute.test.ts
 apps/server/src/scheduledTasks/webhookRoute.ts
 apps/server/src/server.ts
 apps/server/src/serverRuntimeStartup.ts
+apps/server/src/serviceLauncher.ts
+apps/server/src/telemetry/AnalyticsService.ts
 apps/server/src/terminal/NodePtyAdapter.ts
-apps/server/src/triage/triagePrompt.ts
+apps/server/src/textGeneration/AntigravityTextGeneration.test.ts
 apps/server/src/usage/UsageService.ts
+apps/server/src/vcs/GitVcsDriver.ts
 apps/server/src/worktreesDirectory.ts
 apps/server/src/ws.ts
 apps/web/index.html
@@ -212,47 +227,69 @@ apps/web/src/components/ChatMarkdown.test.tsx
 apps/web/src/components/ChatView.tsx
 apps/web/src/components/CommandPalette.logic.test.ts
 apps/web/src/components/NightlyMobileBeta.tsx
+apps/web/src/components/RightPanelTabs.tsx
 apps/web/src/components/ServerUpdateAction.tsx
 apps/web/src/components/Sidebar.logic.test.ts
 apps/web/src/components/Sidebar.tsx
 apps/web/src/components/chat/McpAppFrame.tsx
 apps/web/src/components/chat/MessagesTimeline.logic.test.ts
+apps/web/src/components/chat/MessagesTimeline.logic.ts
 apps/web/src/components/chat/MessagesTimeline.test.tsx
 apps/web/src/components/chat/MessagesTimeline.tsx
 apps/web/src/components/chat/SnapShotAttachmentDetails.test.tsx
 apps/web/src/components/clerk/MobileClientsUserProfilePage.logic.test.ts
+apps/web/src/components/clerk/MobileClientsUserProfilePage.tsx
 apps/web/src/components/clerk/RemoveT3ConnectEnvironmentDialog.tsx
 apps/web/src/components/clerk/T3ConnectAccountPages.tsx
 apps/web/src/components/clerk/T3ConnectSidebarSignIn.tsx
 apps/web/src/components/clerk/T3ConnectUserProfilePage.test.tsx
+apps/web/src/components/clerk/T3ConnectUserProfilePage.tsx
 apps/web/src/components/clerk/clerkAppearance.ts
 apps/web/src/components/cloud/CloudEnvironmentConnectList.test.tsx
 apps/web/src/components/cloud/CloudEnvironmentConnectList.tsx
+apps/web/src/components/cloud/ConnectCliAuthSurface.tsx
 apps/web/src/components/cloud/ConnectOnboardingDialog.tsx
+apps/web/src/components/cloud/RelayClientInstallDialog.tsx
 apps/web/src/components/desktop/DesktopAppActivationCoordinator.tsx
 apps/web/src/components/desktop/DesktopWebLinkCoordinator.tsx
 apps/web/src/components/desktop/SshPasswordPromptDialog.tsx
 apps/web/src/components/desktopUpdate.logic.test.ts
 apps/web/src/components/desktopUpdate.logic.ts
+apps/web/src/components/onboarding/FirstRunGate.tsx
 apps/web/src/components/onboarding/WelcomeWizard.tsx
+apps/web/src/components/preview/PreviewPanel.tsx
+apps/web/src/components/preview/PreviewView.tsx
 apps/web/src/components/pullRequest/PullRequestListFilters.test.tsx
+apps/web/src/components/settings/AcpSessionManagementSection.tsx
 apps/web/src/components/settings/BrowserImportWizard.tsx
 apps/web/src/components/settings/CaptureShortcutConfig.tsx
+apps/web/src/components/settings/ChatGptWelcomeCoordinator.tsx
+apps/web/src/components/settings/CliCommandSettingsRow.tsx
+apps/web/src/components/settings/CodexSetupSection.tsx
 apps/web/src/components/settings/ConnectionsSettings.tsx
 apps/web/src/components/settings/DiagnosticsSettings.tsx
 apps/web/src/components/settings/EnvironmentRow.tsx
 apps/web/src/components/settings/IntegrationsSettings.tsx
 apps/web/src/components/settings/KeybindingsSettings.tsx
+apps/web/src/components/settings/LocalEnvironmentSetting.tsx
+apps/web/src/components/settings/NotificationSettings.tsx
+apps/web/src/components/settings/ProviderSettingsPanel.tsx
+apps/web/src/components/settings/ResourceTelemetryDiagnostics.tsx
 apps/web/src/components/settings/ScheduledTasksSettings.tsx
 apps/web/src/components/settings/SettingsPanels.tsx
 apps/web/src/components/settings/SnapShotSettings.tsx
+apps/web/src/components/settings/SnapShotSetupDialog.tsx
+apps/web/src/components/settings/StorageSettings.tsx
 apps/web/src/components/settings/ThemeEditorPanel.tsx
 apps/web/src/components/settings/ThemeImportDialog.tsx
 apps/web/src/components/settings/ThemeSettings.tsx
+apps/web/src/components/settings/providerStatus.ts
 apps/web/src/components/settings/settingsSearch.ts
 apps/web/src/components/sidebar/SidebarChrome.tsx
 apps/web/src/components/threadSidebarWidth.ts
 apps/web/src/connection/clientMetadata.test.ts
+apps/web/src/connection/clientMetadata.ts
+apps/web/src/connection/platform.ts
 apps/web/src/hooks/useEnvironmentTheme.ts
 apps/web/src/hooks/useNewProject.ts
 apps/web/src/hooks/useTheme.test.ts
@@ -274,7 +311,9 @@ packages/client-runtime/src/authorization/layer.test.ts
 packages/client-runtime/src/authorization/remote.test.ts
 packages/client-runtime/src/authorization/service.ts
 packages/client-runtime/src/connection/catalog.ts
+packages/client-runtime/src/connection/compatibility.ts
 packages/client-runtime/src/connection/driver.ts
+packages/client-runtime/src/connection/outdatedHostUpdate.ts
 packages/client-runtime/src/connection/registry.ts
 packages/client-runtime/src/connection/routes.test.ts
 packages/client-runtime/src/connection/routes.ts
@@ -289,10 +328,12 @@ packages/client-runtime/src/platform/storageDocument.test.ts
 packages/client-runtime/src/platform/storageDocument.ts
 packages/client-runtime/src/relay/errorPresentation.ts
 packages/client-runtime/src/relay/managedRelayState.ts
+packages/client-runtime/src/state/device.ts
 packages/client-runtime/src/state/environmentHttpAuth.test.ts
 packages/client-runtime/src/state/environmentHttpAuth.ts
 packages/client-runtime/src/state/projectGrouping.test.ts
 packages/client-runtime/src/state/pullRequestDiffHttp.test.ts
+packages/client-runtime/src/state/pullRequestDiffHttp.ts
 packages/client-runtime/src/state/threadExecution.test.ts
 packages/client-runtime/src/userMessage.test.ts
 packages/client-runtime/src/webhookAddress.test.ts
@@ -354,6 +395,8 @@ packages/provider-muse/src/server/protocol.ts
 packages/provider-muse/src/server/sdk.ts
 packages/provider-muse/src/server/status.test.ts
 packages/provider-muse/src/server/status.ts
+packages/provider-muse/src/server/textGeneration.ts
+packages/provider-opencode/src/server/OpenCodeRuntime.ts
 packages/provider-opencode/src/server/OpenCodeServerLedger.test.ts
 packages/provider-opencode/src/server/OpenCodeServerLedger.ts
 packages/provider-opencode/src/server/driver.ts
@@ -365,6 +408,7 @@ packages/provider-opencode/src/server/v2/OpenCode2Server.test.ts
 packages/provider-opencode/src/server/v2/OpenCode2Server.ts
 packages/provider-opencode/src/server/v2/adapter.ts
 packages/provider-opencode/src/server/v2/textGeneration.ts
+packages/provider-opencode/src/server/versionProbe.ts
 packages/provider-pi/src/server/adapter.test.ts
 packages/provider-pi/src/server/adapter.ts
 packages/provider-pi/src/server/commands.test.ts
@@ -391,9 +435,11 @@ packages/shared/src/threadFindText.test.ts
 packages/shared/src/toolOutput.ts
 packages/shared/src/usageLimits.ts
 packages/source-control-core/src/server/SourceControlHost.ts
+packages/ssh/src/auth.ts
 packages/ssh/src/tunnel.test.ts
 scripts/build-desktop-artifact.test.ts
 scripts/build-desktop-artifact.ts
+scripts/dev-runner.test.ts
 scripts/dev-runner.ts
 scripts/export-brand-icons.ts
 
