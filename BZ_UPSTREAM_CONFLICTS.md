@@ -1,6 +1,6 @@
 Upstream sync needs manual conflict resolution.
 
-Upstream commit: 2e830d77334715a72602d907ed7d78d8cfc430d1
+Upstream commit: c4afcda4a5b8a605e5a3160e9b2051e3f33f6bc2
 
 Conflicting files:
 .github/workflows/ci.yml
@@ -133,6 +133,7 @@ apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts
 apps/server/src/orchestration-v2/Adapters/GrokAdapterV2.test.ts
 apps/server/src/orchestration-v2/Adapters/OpenCode2AdapterV2.test.ts
 apps/server/src/orchestration-v2/Adapters/OpenCode2AdapterV2.testkit.ts
+apps/server/src/orchestration-v2/ContextHandoffService.ts
 apps/server/src/orchestration-v2/OpenCode2OrchestratorV2.integration.test.ts
 apps/server/src/orchestration-v2/OpenCode2OrchestratorV2.live.test.ts
 apps/server/src/orchestration-v2/ProviderEventIngestor.ts
