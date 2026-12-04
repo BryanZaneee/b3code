@@ -1,6 +1,6 @@
 Upstream sync needs manual conflict resolution.
 
-Upstream commit: c4afcda4a5b8a605e5a3160e9b2051e3f33f6bc2
+Upstream commit: 3693a811fe47498fcf95bd67e34022807ade2184
 
 Conflicting files:
 .github/workflows/ci.yml
@@ -389,6 +389,7 @@ packages/provider-grok/src/server/acpSupport.test.ts
 packages/provider-grok/src/server/acpSupport.ts
 packages/provider-grok/src/server/adapter.ts
 packages/provider-grok/src/server/status.ts
+packages/provider-grok/src/server/usageLimits.ts
 packages/provider-grok/src/server/xaiAcpExtension.ts
 packages/provider-muse/src/server/adapter.test.ts
 packages/provider-muse/src/server/adapter.ts
@@ -438,6 +439,7 @@ packages/shared/src/usageLimits.ts
 packages/source-control-core/src/server/SourceControlHost.ts
 packages/ssh/src/auth.ts
 packages/ssh/src/tunnel.test.ts
+packages/ssh/src/tunnel.ts
 scripts/build-desktop-artifact.test.ts
 scripts/build-desktop-artifact.ts
 scripts/dev-runner.test.ts
