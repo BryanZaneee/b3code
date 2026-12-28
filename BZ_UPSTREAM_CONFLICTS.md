@@ -1,6 +1,6 @@
 Upstream sync needs manual conflict resolution.
 
-Upstream commit: 3693a811fe47498fcf95bd67e34022807ade2184
+Upstream commit: 4e0535cbb8f28978eff00926ef30e9602ddc51c0
 
 Conflicting files:
 .github/workflows/ci.yml
@@ -35,9 +35,11 @@ apps/desktop/src/app/DesktopCliShim.test.ts
 apps/desktop/src/app/DesktopCliShim.ts
 apps/desktop/src/app/DesktopEnvironment.test.ts
 apps/desktop/src/app/DesktopLegacyLocalStorage.ts
+apps/desktop/src/app/DesktopLifecycle.test.ts
 apps/desktop/src/app/DesktopLinuxUrlHandler.test.ts
 apps/desktop/src/app/DesktopPreReadyFileSystem.test.ts
 apps/desktop/src/app/DesktopPreReadyPlatform.test.ts
+apps/desktop/src/app/DesktopStatePaths.ts
 apps/desktop/src/app/DesktopUserData.test.ts
 apps/desktop/src/app/DesktopWebLinks.ts
 apps/desktop/src/backend/DesktopBackendPool.ts
@@ -56,18 +58,24 @@ apps/desktop/src/snapShot/DesktopSnapShot.ts
 apps/desktop/src/snapShot/LinuxSnapShot.dbus.test.ts
 apps/desktop/src/snapShot/LinuxSnapShot.test.ts
 apps/desktop/src/snapShot/MacModifierPairShortcutProcess.ts
+apps/desktop/src/snapShot/NiriSnapShot.test.ts
 apps/desktop/src/snapShot/PortalCaptureShortcut.test.ts
 apps/desktop/src/snapShot/snapShot.ts
 apps/desktop/src/ssh/DesktopSshEnvironment.test.ts
+apps/desktop/src/telemetry/DesktopTelemetryPublisher.test.ts
 apps/desktop/src/window/DesktopApplicationMenu.test.ts
 apps/desktop/src/window/DesktopApplicationMenu.ts
 apps/desktop/src/window/DesktopWindow.test.ts
 apps/desktop/src/wsl/DesktopWslEnvironment.test.ts
+apps/server/replays/RestartBackgroundNote.replay.test.ts
+apps/server/scripts/acp-mock-agent.ts
+apps/server/scripts/threadTitleEvaluationCases.ts
 apps/server/src/auth/EnvironmentAuth.test.ts
 apps/server/src/auth/EnvironmentAuth.ts
 apps/server/src/auth/McpOAuth.test.ts
 apps/server/src/auth/McpOAuth.ts
 apps/server/src/auth/http.test.ts
+apps/server/src/auth/utils.test.ts
 apps/server/src/binCli.ts
 apps/server/src/cli/acpMcpBridge.ts
 apps/server/src/cli/app.test.ts
@@ -90,6 +98,7 @@ apps/server/src/cloud/CliTokenManager.ts
 apps/server/src/cloud/CloudLink.ts
 apps/server/src/cloud/bootService.test.ts
 apps/server/src/cloud/bootService.ts
+apps/server/src/cloud/cliAuthHtml.ts
 apps/server/src/cloud/config.ts
 apps/server/src/cloud/linkChecks.ts
 apps/server/src/cloud/pinnedRuntime.ts
@@ -103,6 +112,7 @@ apps/server/src/device/DeviceActions.ts
 apps/server/src/device/DeviceHubProxy.ts
 apps/server/src/device/DeviceService.ts
 apps/server/src/device/LocalDeviceHost.ts
+apps/server/src/device/deviceToolMaintenance.ts
 apps/server/src/diagnostics/ProcessDiagnostics.test.ts
 apps/server/src/environment/DirectEndpoints.ts
 apps/server/src/htmlRender/HtmlRender.test.ts
@@ -115,6 +125,8 @@ apps/server/src/mcp/McpInvocationContext.ts
 apps/server/src/mcp/McpToolAccess.ts
 apps/server/src/mcp/OrchestratorMcpService.ts
 apps/server/src/mcp/OrchestratorMcpToolkit.integration.test.ts
+apps/server/src/mcp/ThreadMetadataMcpService.ts
+apps/server/src/mcp/threadAccess.ts
 apps/server/src/mcp/toolkits/device/handlers.ts
 apps/server/src/mcp/toolkits/html/handlers.ts
 apps/server/src/mcp/toolkits/html/tools.ts
@@ -131,8 +143,8 @@ apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts
 apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts
 apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts
 apps/server/src/orchestration-v2/Adapters/GrokAdapterV2.test.ts
+apps/server/src/orchestration-v2/Adapters/OpenCode2Adapter.testkit.ts
 apps/server/src/orchestration-v2/Adapters/OpenCode2AdapterV2.test.ts
-apps/server/src/orchestration-v2/Adapters/OpenCode2AdapterV2.testkit.ts
 apps/server/src/orchestration-v2/ContextHandoffService.ts
 apps/server/src/orchestration-v2/OpenCode2OrchestratorV2.integration.test.ts
 apps/server/src/orchestration-v2/OpenCode2OrchestratorV2.live.test.ts
@@ -146,7 +158,7 @@ apps/server/src/orchestration-v2/RuntimePolicy.ts
 apps/server/src/orchestration-v2/ThreadFind.test.ts
 apps/server/src/orchestration-v2/pullRequestWatch.ts
 apps/server/src/orchestration-v2/runtimeLayer.test.ts
-apps/server/src/orchestration-v2/testkit/OrchestratorReplayRestartBackgroundNote.integration.test.ts
+apps/server/src/orchestration-v2/testkit/ThreadFork.integration.test.ts
 apps/server/src/orchestration-v2/testkit/fixtures/grok_auto_blocked_command/grok_transcript.ndjson
 apps/server/src/orchestration-v2/testkit/fixtures/grok_auto_blocked_command/output.ts
 apps/server/src/orchestration-v2/testkit/fixtures/grok_background_bash/grok_transcript.ndjson
@@ -154,38 +166,30 @@ apps/server/src/orchestration-v2/testkit/fixtures/grok_background_bash_fast_wake
 apps/server/src/orchestration-v2/testkit/fixtures/grok_background_subagent/grok_transcript.ndjson
 apps/server/src/orchestration-v2/testkit/fixtures/grok_monitor/grok_transcript.ndjson
 apps/server/src/orchestration-v2/testkit/fixtures/grok_prompt_error/grok_transcript.ndjson
-apps/server/src/orchestration-v2/testkit/fixtures/index.ts
 apps/server/src/orchestration-v2/testkit/fixtures/message_steering/grok_transcript.ndjson
 apps/server/src/orchestration-v2/testkit/fixtures/multi_turn/grok_transcript.ndjson
-apps/server/src/orchestration-v2/testkit/fixtures/multi_turn/muse_transcript.ndjson
-apps/server/src/orchestration-v2/testkit/fixtures/muse_permission/muse_transcript.ndjson
-apps/server/src/orchestration-v2/testkit/fixtures/muse_workflow/input.ts
 apps/server/src/orchestration-v2/testkit/fixtures/muse_workflow/muse_transcript.ndjson
-apps/server/src/orchestration-v2/testkit/fixtures/opencode2_background/output.ts
-apps/server/src/orchestration-v2/testkit/fixtures/opencode2_inbox/output.ts
-apps/server/src/orchestration-v2/testkit/fixtures/opencode2_resume_after_restart/output.ts
 apps/server/src/orchestration-v2/testkit/fixtures/queued_turn/grok_transcript.ndjson
-apps/server/src/orchestration-v2/testkit/fixtures/shared.ts
 apps/server/src/orchestration-v2/testkit/fixtures/simple/grok_transcript.ndjson
-apps/server/src/orchestration-v2/testkit/fixtures/simple/muse_transcript.ndjson
 apps/server/src/orchestration-v2/testkit/fixtures/thread_fork_native/codex_transcript.ndjson
 apps/server/src/orchestration-v2/testkit/fixtures/thread_fork_native_continue/codex_transcript.ndjson
+apps/server/src/orchestration-v2/testkit/fixtures/thread_fork_native_prior_turn/codex_transcript.ndjson
 apps/server/src/orchestration-v2/testkit/fixtures/thread_fork_native_siblings/codex_transcript.ndjson
 apps/server/src/orchestration-v2/testkit/fixtures/thread_merge_back_continue/codex_transcript.ndjson
+apps/server/src/orchestration-v2/testkit/fixtures/thread_merge_back_siblings/codex_transcript.ndjson
 apps/server/src/orchestration-v2/testkit/fixtures/todo_list/grok_transcript.ndjson
 apps/server/src/orchestration-v2/testkit/fixtures/tool_call_read_only_on_request/grok_transcript.ndjson
-apps/server/src/orchestration-v2/testkit/fixtures/tool_call_read_only_on_request/output.ts
 apps/server/src/orchestration-v2/testkit/fixtures/turn_interrupt/grok_transcript.ndjson
-apps/server/src/orchestration-v2/testkit/fixtures/turn_interrupt/muse_output.ts
-apps/server/src/orchestration-v2/testkit/fixtures/turn_interrupt/muse_transcript.ndjson
 apps/server/src/preview/PortScanner.test.ts
 apps/server/src/preview/PortScanner.ts
 apps/server/src/preview/PreviewBrowser.test.ts
 apps/server/src/preview/PreviewBrowser.ts
 apps/server/src/preview/PreviewBrowserHost.ts
+apps/server/src/project/AgentSessionScanner.test.ts
 apps/server/src/project/AgentSessionScanner.ts
 apps/server/src/project/ManagedProjectFolders.ts
 apps/server/src/provider/CodexAuthCallback.ts
+apps/server/src/provider/CodexAuthCallbackPage.ts
 apps/server/src/provider/CodexDeveloperInstructions.test.ts
 apps/server/src/provider/CodexDeveloperInstructions.ts
 apps/server/src/provider/CodexInstallation.ts
@@ -199,7 +203,9 @@ apps/server/src/provider/ProviderRegistry.test.ts
 apps/server/src/provider/acp/AcpSessionRuntime.processTree.test.ts
 apps/server/src/provider/acp/AntigravityAcpSupport.ts
 apps/server/src/provider/antigravityAuthSupport.ts
+apps/server/src/provider/providerInstallation.ts
 apps/server/src/provider/providerMaintenanceRunner.ts
+apps/server/src/provider/providerStatusCache.test.ts
 apps/server/src/relay/HeldHooksWaker.ts
 apps/server/src/scheduledTasks/RelayDeliveryProof.ts
 apps/server/src/scheduledTasks/ScheduledTaskService.ts
@@ -216,6 +222,18 @@ apps/server/src/usage/UsageService.ts
 apps/server/src/vcs/GitVcsDriver.ts
 apps/server/src/worktreesDirectory.ts
 apps/server/src/ws.ts
+apps/server/testkit/fixtures/index.ts
+apps/server/testkit/fixtures/multi_turn/muse_transcript.ndjson
+apps/server/testkit/fixtures/muse_permission/muse_transcript.ndjson
+apps/server/testkit/fixtures/muse_workflow/input.ts
+apps/server/testkit/fixtures/opencode2_background/output.ts
+apps/server/testkit/fixtures/opencode2_inbox/output.ts
+apps/server/testkit/fixtures/opencode2_resume_after_restart/output.ts
+apps/server/testkit/fixtures/shared.ts
+apps/server/testkit/fixtures/simple/muse_transcript.ndjson
+apps/server/testkit/fixtures/tool_call_read_only_on_request/output.ts
+apps/server/testkit/fixtures/turn_interrupt/codex_output.ts
+apps/server/testkit/fixtures/turn_interrupt/muse_transcript.ndjson
 apps/web/index.html
 apps/web/src/bootstrap.test.ts
 apps/web/src/branding.test.ts
@@ -232,6 +250,7 @@ apps/web/src/components/RightPanelTabs.tsx
 apps/web/src/components/ServerUpdateAction.tsx
 apps/web/src/components/Sidebar.logic.test.ts
 apps/web/src/components/Sidebar.tsx
+apps/web/src/components/T3Wordmark.tsx
 apps/web/src/components/chat/McpAppFrame.tsx
 apps/web/src/components/chat/MessagesTimeline.logic.test.ts
 apps/web/src/components/chat/MessagesTimeline.logic.ts
@@ -294,6 +313,7 @@ apps/web/src/connection/platform.ts
 apps/web/src/hooks/useEnvironmentTheme.ts
 apps/web/src/hooks/useNewProject.ts
 apps/web/src/hooks/useTheme.test.ts
+apps/web/src/lib/assistantTextSelection.test.ts
 apps/web/src/lib/bootError.ts
 apps/web/src/lib/snapShotAnimation.test.ts
 apps/web/src/lib/snapShotShortcut.test.ts
@@ -303,6 +323,7 @@ apps/web/src/projectIdentity.test.ts
 apps/web/src/routes/_chat.index.tsx
 apps/web/src/routes/_chat.pull-requests.tsx
 apps/web/src/routes/_chat.tsx
+apps/web/src/themeBoot.test.ts
 apps/web/src/themePalette.test.ts
 apps/web/src/themePalette.ts
 apps/web/src/versionSkew.ts
@@ -314,8 +335,11 @@ packages/client-runtime/src/authorization/service.ts
 packages/client-runtime/src/connection/catalog.ts
 packages/client-runtime/src/connection/compatibility.ts
 packages/client-runtime/src/connection/driver.ts
+packages/client-runtime/src/connection/onboarding.test.ts
 packages/client-runtime/src/connection/outdatedHostUpdate.ts
+packages/client-runtime/src/connection/registry.test.ts
 packages/client-runtime/src/connection/registry.ts
+packages/client-runtime/src/connection/resolver.test.ts
 packages/client-runtime/src/connection/routes.test.ts
 packages/client-runtime/src/connection/routes.ts
 packages/client-runtime/src/connection/supervisor.test.ts
@@ -362,6 +386,7 @@ packages/effect-acp/src/compat.ts
 packages/effect-codex-app-server/scripts/generate.ts
 packages/provider-acp-registry/src/server/AcpRegistrySupport.test.ts
 packages/provider-acp-registry/src/server/probe.ts
+packages/provider-acp/src/server/AcpSessionRuntime.ts
 packages/provider-acp/src/server/adapter.ts
 packages/provider-acp/src/server/clientPolicy.ts
 packages/provider-acp/src/server/mcpOverAcpBridge.ts
@@ -411,10 +436,12 @@ packages/provider-opencode/src/server/v2/OpenCode2Server.ts
 packages/provider-opencode/src/server/v2/adapter.ts
 packages/provider-opencode/src/server/v2/textGeneration.ts
 packages/provider-opencode/src/server/versionProbe.ts
+packages/provider-opencode/src/settings.ts
 packages/provider-pi/src/server/adapter.test.ts
 packages/provider-pi/src/server/adapter.ts
 packages/provider-pi/src/server/commands.test.ts
 packages/provider-pi/src/server/commands.ts
+packages/provider-pi/src/server/mcpExtensionSource.test.ts
 packages/provider-pi/src/server/mcpExtensionSource.ts
 packages/provider-pi/src/server/mcpInjection.ts
 packages/provider-pi/src/server/status.ts
@@ -434,6 +461,7 @@ packages/shared/src/t3McpToolPresentation.ts
 packages/shared/src/themePalettes.ts
 packages/shared/src/themePreview.ts
 packages/shared/src/threadFindText.test.ts
+packages/shared/src/toolOutput.test.ts
 packages/shared/src/toolOutput.ts
 packages/shared/src/usageLimits.ts
 packages/source-control-core/src/server/SourceControlHost.ts
